@@ -12,7 +12,7 @@ import PawcastDetails from './components/PawcastDetails';
 import { Meteorologist, WeatherData, DayForecast } from './types';
 import { METEOROLOGISTS, generateWeather, getCityPun } from './utils';
 import { playMeow, playPurr } from './audio';
-import { Search, MapPin, Sparkles, TrendingUp, HelpCircle } from 'lucide-react';
+import { Search, MapPin, Sparkles, TrendingUp, HelpCircle, Lock } from 'lucide-react';
 
 export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -66,40 +66,45 @@ export default function App() {
       {/* Main Container Area */}
       <main className="flex-grow max-w-7xl w-full mx-auto px-4 py-6 md:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
-        {/* Left column: Controls, Search, Anchor Profile (lg:col-span-4) */}
-        <section id="sidebar-panel" className="lg:col-span-4 space-y-6 flex flex-col h-full justify-start">
+        {/* Left column: Controls, Search, Anchor Profile (lg:col-span-5 for extra width) */}
+        <section id="sidebar-panel" className="lg:col-span-5 space-y-6 flex flex-col justify-start">
           
-          {/* Main Search Panel */}
-          <div id="search-box" className="bg-white rounded-none p-5 border-4 border-art-brown shadow-[6px_6px_0px_0px_#3D2B1F] relative overflow-hidden">
+          {/* Main Search Panel - enlarged padding and card style with min-height in locked mode */}
+          <div
+            id="search-box"
+            className={`bg-white rounded-none p-6 md:p-8 border-4 border-art-brown shadow-[8px_8px_0px_0px_#3D2B1F] relative overflow-hidden transition-all duration-300 shrink-0 ${
+              !isUnlocked ? 'min-h-[520px] md:min-h-[560px]' : ''
+            }`}
+          >
 
-            <h2 className="text-xs font-mono font-black text-art-brown uppercase tracking-wider mb-3.5 flex items-center gap-1.5">
-              <MapPin className="w-4 h-4 text-art-orange stroke-[2.5]" />
+            <h2 className="text-sm font-mono font-black text-art-brown uppercase tracking-wider mb-4 flex items-center gap-1.5">
+              <MapPin className="w-4.5 h-4.5 text-art-orange stroke-[2.5]" />
               SENSING COORDINATES
             </h2>
 
-            <form onSubmit={handleSearch} className="flex gap-2 relative">
+            <form onSubmit={handleSearch} className="flex gap-2.5 relative">
               <input
                 id="city-search"
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Enter city (e.g. Mew York, London...)"
-                className="flex-grow bg-[#FFF8E7] border-2 border-art-brown rounded-none px-4 py-3 text-art-brown text-sm outline-none focus:bg-white font-bold placeholder:text-art-brown/50"
+                className="flex-grow bg-[#FFF8E7] border-2 border-art-brown rounded-none px-4 py-4 text-art-brown text-base outline-none focus:bg-white font-bold placeholder:text-art-brown/50"
               />
               <button
                 id="search-btn"
                 type="submit"
-                className="bg-art-yellow text-art-brown border-2 border-art-brown p-3 rounded-none cursor-pointer shadow-[2px_2px_0px_0px_#3D2B1F] active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_#3D2B1F] hover:bg-[#ffe169] transition duration-200"
+                className="bg-art-yellow text-art-brown border-2 border-art-brown p-4 rounded-none cursor-pointer shadow-[3px_3px_0px_0px_#3D2B1F] active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_#3D2B1F] hover:bg-[#ffe169] transition duration-200"
               >
-                <Search className="w-5 h-5 stroke-[2.5]" />
+                <Search className="w-5.5 h-5.5 stroke-[2.5]" />
               </button>
             </form>
 
-            <div className="mt-4">
-              <p className="text-[10px] font-mono font-black text-[#FF8B13] uppercase tracking-wide mb-2">
+            <div className="mt-5">
+              <p className="text-xs font-mono font-black text-[#FF8B13] uppercase tracking-wide mb-2.5">
                 POPULAR SILLY REGIONS:
               </p>
-              <div id="presets-list" className="flex flex-wrap gap-1.5">
+              <div id="presets-list" className="flex flex-wrap gap-2">
                 {[
                   { name: 'New York', label: '🍎 Mew York' },
                   { name: 'Paris', label: '🥖 Purr-is' },
@@ -110,13 +115,26 @@ export default function App() {
                   <button
                     key={preset.name}
                     onClick={() => handlePresetClick(preset.name)}
-                    className="px-2.5 py-1.5 bg-[#FFF8E7] hover:bg-art-yellow border-2 border-art-brown rounded-none text-xs text-art-brown cursor-pointer transition font-bold shadow-[2px_2px_0px_0px_#3D2B1F] active:translate-y-0.5"
+                    className="px-3.5 py-2 bg-[#FFF8E7] hover:bg-art-yellow border-2 border-art-brown rounded-none text-xs text-art-brown cursor-pointer transition font-bold shadow-[3px_3px_0px_0px_#3D2B1F] active:translate-y-0.5"
                   >
                     {preset.label}
                   </button>
                 ))}
               </div>
             </div>
+
+            {/* Absolute Paywall Overlay on search area itself */}
+            {!isUnlocked && (
+              <div className="absolute inset-0 bg-[#FFF8E7] z-20 animate-fadeIn">
+                <PaywallModal
+                  city={weatherData.city}
+                  punCity={weatherData.punCity}
+                  onSuccess={() => setIsUnlocked(true)}
+                  onIncrementPurchases={handleIncrementPurchases}
+                  compact={true}
+                />
+              </div>
+            )}
           </div>
 
           {/* Connected Meteorologist Details (Always Visible in Sidebar with switchable controls) */}
@@ -127,40 +145,29 @@ export default function App() {
           />
         </section>
 
-        {/* Right column: Main Showcase (lg:col-span-8) */}
-        <section id="display-panel" className="lg:col-span-8 min-h-[500px]">
-          <AnimatePresence mode="wait">
-            {!isUnlocked ? (
-              <motion.div
-                key="paywall"
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.3, ease: 'easeOut' }}
-              >
-                <PaywallModal
-                  city={weatherData.city}
-                  punCity={weatherData.punCity}
-                  onSuccess={() => setIsUnlocked(true)}
-                  onIncrementPurchases={handleIncrementPurchases}
-                />
-              </motion.div>
-            ) : (
-              <motion.div
-                key="details"
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.3, ease: 'easeOut' }}
-              >
-                <PawcastDetails
-                  initialData={weatherData}
-                  initialForecast={dayForecast}
-                  onSearchAgain={() => setIsUnlocked(false)}
-                />
-              </motion.div>
-            )}
-          </AnimatePresence>
+        {/* Right column: Main Showcase (lg:col-span-7) */}
+        <section id="display-panel" className="lg:col-span-7 min-h-[500px] relative">
+          <div className={!isUnlocked ? "blur-[6px] select-none pointer-events-none opacity-40 transition-all duration-300" : "transition-all duration-300"}>
+            <PawcastDetails
+              initialData={weatherData}
+              initialForecast={dayForecast}
+              onSearchAgain={() => setIsUnlocked(false)}
+            />
+          </div>
+
+          {!isUnlocked && (
+            <div className="absolute inset-x-4 top-1/2 -translate-y-1/2 bg-white border-4 border-art-brown p-6 text-center shadow-[6px_6px_0px_0px_#3D2B1F] z-10 space-y-3 max-w-sm mx-auto animate-scaleIn">
+              <div className="w-12 h-12 bg-art-orange/20 border-2 border-art-brown rounded-none flex items-center justify-center text-art-orange mx-auto shadow-[3px_3px_0px_0px_#3D2B1F]">
+                <Lock className="w-6 h-6 stroke-[2.5]" />
+              </div>
+              <h3 className="text-sm font-black uppercase text-art-brown leading-none">
+                🔒 MEOW-TEOROLOGICAL DATA LOCKED
+              </h3>
+              <p className="text-[11px] font-bold text-art-brown/80 leading-relaxed">
+                Please complete the Kitty Trust Verification in the search panel overlay to decrypt the high-precision telemetry for <span className="text-art-orange font-black italic uppercase">“{weatherData.punCity}”</span>.
+              </p>
+            </div>
+          )}
         </section>
 
       </main>

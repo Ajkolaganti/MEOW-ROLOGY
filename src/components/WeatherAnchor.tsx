@@ -48,7 +48,7 @@ export default function WeatherAnchor({
   };
 
   return (
-    <div id="meteorologist-card" className="bg-[#FFF8E7] rounded-none p-5 border-4 border-art-brown shadow-[8px_8px_0px_0px_#3D2B1F] relative overflow-hidden flex flex-col justify-between h-full group text-art-brown">
+    <div id="meteorologist-card" className="bg-[#FFF8E7] rounded-none p-5 border-4 border-art-brown shadow-[8px_8px_0px_0px_#3D2B1F] relative overflow-hidden flex flex-col justify-between shrink-0 group text-art-brown">
       
       <div>
         {/* Swapper Tabs */}
@@ -68,15 +68,20 @@ export default function WeatherAnchor({
                     triggerMeteorologistSound(m.id);
                   }}
                   title={m.name}
-                  className={`relative px-2 py-1 rounded-sm text-sm transition duration-200 cursor-pointer ${
+                  className={`relative p-1 rounded-sm transition duration-200 cursor-pointer flex items-center justify-center ${
                     active
-                      ? 'bg-art-yellow text-art-brown border-2 border-art-brown scale-105 font-bold'
-                      : 'text-art-brown/60 hover:text-art-brown hover:bg-art-cream/60'
+                      ? 'bg-art-yellow border-2 border-art-brown scale-105 font-bold'
+                      : 'hover:bg-art-cream/60 border border-transparent'
                   }`}
                 >
-                  <span className="leading-none text-base">{m.avatar}</span>
+                  <img
+                    src={m.avatar}
+                    alt={m.name}
+                    className="w-7 h-7 object-cover rounded-none border border-art-brown"
+                    referrerPolicy="no-referrer"
+                  />
                   {active && (
-                    <span className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-1.5 h-1.5 bg-art-orange rounded-full" />
+                    <span className="absolute -bottom-1.5 left-1/2 transform -translate-x-1/2 w-1.5 h-1.5 bg-art-orange rounded-full" />
                   )}
                 </button>
               );
@@ -88,8 +93,13 @@ export default function WeatherAnchor({
         <div className="flex items-start gap-4">
           {/* Main Giant Badge */}
           <div className="relative flex-shrink-0">
-            <div className="w-16 h-16 md:w-20 md:h-20 bg-white rounded-none flex items-center justify-center text-4xl md:text-5xl shadow-[4px_4px_0px_0px_#3D2B1F] border-4 border-art-brown relative group-hover:scale-105 transition-all">
-              <span className="select-none animate-pulse-soft">{currentMeteorologist.avatar}</span>
+            <div className="w-16 h-16 md:w-20 md:h-20 bg-white rounded-none flex items-center justify-center shadow-[4px_4px_0px_0px_#3D2B1F] border-4 border-art-brown relative group-hover:scale-105 transition-all overflow-hidden">
+              <img
+                src={currentMeteorologist.avatar}
+                alt={currentMeteorologist.name}
+                className="w-full h-full object-cover select-none animate-pulse-soft"
+                referrerPolicy="no-referrer"
+              />
             </div>
           </div>
 

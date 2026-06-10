@@ -1,4 +1,8 @@
 import { WeatherCondition, WeatherData, Meteorologist, DayForecast, PaywallPlan } from './types';
+const barnabyImg = '/src/assets/images/barnaby_portrait_1781059185722.png';
+const lunaImg = '/src/assets/images/luna_portrait_1781059200921.png';
+const grumpyImg = '/src/assets/images/grumpy_portrait_1781059212701.png';
+
 
 // Humorous Cat Facts list to inject into weather data
 const HILARIOUS_CAT_FACTS = [
@@ -153,7 +157,7 @@ export const METEOROLOGISTS: Meteorologist[] = [
     id: 'barnaby',
     name: 'Dr. Barnaby Sutsworth',
     title: 'Chief Paw-cast Director',
-    avatar: '🐈‍⬛',
+    avatar: barnabyImg,
     bio: 'Wears a miniature tweed bow tie. Holds a Ph.D. in cardboard volume physics from MIT (Meow-chusetts Institute of Toy-mice).',
     temperament: 'analytical',
     advice: {
@@ -169,7 +173,7 @@ export const METEOROLOGISTS: Meteorologist[] = [
     id: 'luna',
     name: 'Luna Sunshine',
     title: 'Executive Nap Consultant',
-    avatar: '🐱',
+    avatar: lunaImg,
     bio: 'Professional sunbeam tracker. Can detect a warm radiator from three rooms away. Extremely enthusiastic about fluffiness.',
     temperament: 'hyper-energetic',
     advice: {
@@ -185,7 +189,7 @@ export const METEOROLOGISTS: Meteorologist[] = [
     id: 'grumpy',
     name: 'Sir Francis Grumpy-Claws',
     title: 'VP of General Dissatisfaction',
-    avatar: '😾',
+    avatar: grumpyImg,
     bio: 'Unimpressed by your carbon-based life, your thermostat budget, and the current wet food brand. Thinks weather was a mistake.',
     temperament: 'extremely-grumpy',
     advice: {

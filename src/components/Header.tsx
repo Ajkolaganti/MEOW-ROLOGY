@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { playMeow, playPurr, playHiss } from '../audio';
-import { Cat, Sparkles, Volume2, TrendingUp, Cpu } from 'lucide-react';
+import { playMeow, playPurr, playHiss, isMuted, setMuted } from '../audio';
+import { Cat, Sparkles, Volume2, VolumeX, TrendingUp, Cpu } from 'lucide-react';
 
 interface HeaderProps {
   totalPurchases: number;
@@ -9,6 +9,18 @@ interface HeaderProps {
 export default function Header({ totalPurchases }: HeaderProps) {
   const [catnipPrice, setCatnipPrice] = useState(4.20);
   const [uptime, setUptime] = useState(99.9);
+  const [muted, setMutedState] = useState(() => isMuted());
+
+  const handleToggleMute = () => {
+    const newValue = !muted;
+    setMutedState(newValue);
+    setMuted(newValue);
+    if (!newValue) {
+      setTimeout(() => {
+        playMeow();
+      }, 50);
+    }
+  };
 
   // Generate random floating values to mimic mock cloud server telemetry or ticker updates
   useEffect(() => {
@@ -50,32 +62,77 @@ export default function Header({ totalPurchases }: HeaderProps) {
         </div>
 
         {/* Live Cat Soundboard - Highly Interactive Meme */}
-        <div id="soundboard" className="bg-white border-4 border-art-brown rounded-md px-3.5 py-2.5 flex items-center justify-between gap-3 w-full max-w-sm md:w-auto shadow-[4px_4px_0px_0px_#3D2B1F]">
+        <div id="soundboard" className="bg-white border-4 border-art-brown rounded-md px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3 w-full max-w-md md:w-auto shadow-[4px_4px_0px_0px_#3D2B1F]">
           <div className="flex items-center gap-1.5 text-art-brown font-mono text-xs font-black mr-1 uppercase">
-            <Volume2 className="w-4 h-4 text-art-orange" />
+            {muted ? (
+              <VolumeX className="w-4 h-4 text-art-coral" />
+            ) : (
+              <Volume2 className="w-4 h-4 text-art-orange" />
+            )}
             <span>SOUNDS:</span>
           </div>
           <div className="flex items-center gap-2 flex-grow justify-around md:justify-start">
             <button
               id="sound-meow"
               onClick={playMeow}
-              className="px-3 py-1.5 bg-art-yellow hover:bg-[#ffe169] text-art-brown text-xs font-black rounded-sm cursor-pointer transition border-2 border-art-brown active:translate-y-0.5 shadow-[2px_2px_0px_0px_#3D2B1F]"
+              disabled={muted}
+              className={`px-3 py-1.5 text-xs font-black rounded-sm cursor-pointer transition border-2 border-art-brown active:translate-y-0.5 shadow-[2px_2px_0px_0px_#3D2B1F] ${
+                muted 
+                  ? 'bg-gray-100 text-gray-400 border-gray-300 shadow-none cursor-not-allowed opacity-50' 
+                  : 'bg-art-yellow hover:bg-[#ffe169] text-art-brown'
+              }`}
             >
               Meow
             </button>
             <button
               id="sound-purr"
               onClick={playPurr}
-              className="px-3 py-1.5 bg-[#FF8B13] hover:bg-[#ff9c34] text-white text-xs font-black rounded-sm cursor-pointer transition border-2 border-art-brown active:translate-y-0.5 shadow-[2px_2px_0px_0px_#3D2B1F]"
+              disabled={muted}
+              className={`px-3 py-1.5 text-xs font-black rounded-sm cursor-pointer transition border-2 border-art-brown active:translate-y-0.5 shadow-[2px_2px_0px_0px_#3D2B1F] ${
+                muted 
+                  ? 'bg-gray-100 text-gray-400 border-gray-300 shadow-none cursor-not-allowed opacity-50' 
+                  : 'bg-[#FF8B13] hover:bg-[#ff9c34] text-white'
+              }`}
             >
               Purr
             </button>
             <button
               id="sound-hiss"
               onClick={playHiss}
-              className="px-3 py-1.5 bg-art-coral hover:bg-[#ff8484] text-white text-xs font-black rounded-sm cursor-pointer transition border-2 border-art-brown active:translate-y-0.5 shadow-[2px_2px_0px_0px_#3D2B1F]"
+              disabled={muted}
+              className={`px-3 py-1.5 text-xs font-black rounded-sm cursor-pointer transition border-2 border-art-brown active:translate-y-0.5 shadow-[2px_2px_0px_0px_#3D2B1F] ${
+                muted 
+                  ? 'bg-gray-100 text-gray-400 border-gray-300 shadow-none cursor-not-allowed opacity-50' 
+                  : 'bg-art-coral hover:bg-[#ff8484] text-white'
+              }`}
             >
               Hiss
+            </button>
+
+            {/* Divider line between tester buttons and Mute/Unmute */}
+            <div className="w-[2px] h-6 bg-art-brown/30 mx-1 hidden sm:block" />
+
+            <button
+              id="header-mute-toggle"
+              onClick={handleToggleMute}
+              title={muted ? "Unmute Sounds" : "Mute Sounds"}
+              className={`px-2.5 py-1.5 rounded-sm cursor-pointer transition border-2 border-art-brown active:translate-y-0.5 shadow-[2px_2px_0px_0px_#3D2B1F] flex items-center gap-1 text-[11px] font-black uppercase ${
+                muted
+                  ? 'bg-art-coral text-white hover:bg-[#ff8484]'
+                  : 'bg-white text-art-brown hover:bg-art-cream'
+              }`}
+            >
+              {muted ? (
+                <>
+                  <VolumeX className="w-3.5 h-3.5 stroke-[2.5]" />
+                  <span>MUTED</span>
+                </>
+              ) : (
+                <>
+                  <Volume2 className="w-3.5 h-3.5 stroke-[2.5]" />
+                  <span>MUTE</span>
+                </>
+              )}
             </button>
           </div>
         </div>

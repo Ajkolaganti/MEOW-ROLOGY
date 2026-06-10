@@ -21,6 +21,19 @@ interface PawcastDetailsProps {
   onSearchAgain: () => void;
 }
 
+const DAILY_MEOW_FACTS = [
+  "A cat's collarbone is completely detached, which is why if they can squeeze their whiskers through an opening, their entire body can follow. This is the literal physics of \"If it fits, I sits\".",
+  "When a cat kneads on you (makes biscuits), they are actually stamp-marking you with scent glands in their paws. Basically, you have been officially certified as comfortable feline property.",
+  "A group of kittens is called a \"kindle\", which perfectly explains why they are so warm and why they love resting on top of active digital devices and laptop keyboards.",
+  "Cats sleep an average of 15 hours a day. That is roughly 900 minutes of daily dreaming about chasing giant red laser pointers across the cosmos.",
+  "A cat's brain is 90% biologically similar to a human's. It contains the exact same active regions governing emotions, memory, and staring blankly into dark hallways.",
+  "Every single cat has a completely unique nose print, much like human fingerprints. However, cats refuse to register them because they do not recognize the authority of the local government.",
+  "Cats show immense trust by slow blinking. This is called a feline \"eye-kiss\". Slow-blinking back is a polite way of saying \"Your fluff is splendid and I won't use the vacuum today.\"",
+  "A cat's purr (vibrating between 25 and 150 Hertz) aligns with the exact therapeutic frequency range used to improve bone density and accelerate cellular muscle repair.",
+  "Whiskers are as wide as a cat's body and extremely responsive to microscopic airflow currents, helping them calculate precise speed vectors and narrow room tolerances in absolute darkness.",
+  "Unlike humans, cats cannot taste sweetness due to a minor evolutionary mutation. Instead, their taste receptors specialize in detecting premium-grade, luxurious fatty duck paté."
+];
+
 export default function PawcastDetails({
   initialData,
   initialForecast,
@@ -28,6 +41,15 @@ export default function PawcastDetails({
 }: PawcastDetailsProps) {
   // Sandbox Thermostat state to let users dynamically change temperature and conditions inside a meme lab
   const [tempOffset, setTempOffset] = useState(0);
+  const [meowFactIndex, setMeowFactIndex] = useState(() => {
+    // Pick consistent seed or random on load
+    return Math.floor(Math.random() * DAILY_MEOW_FACTS.length);
+  });
+
+  const handleNextFact = () => {
+    setMeowFactIndex((prev) => (prev + 1) % DAILY_MEOW_FACTS.length);
+    playPurr();
+  };
   
   const currentTemp = Math.round(initialData.temperature + tempOffset);
 
@@ -335,6 +357,24 @@ export default function PawcastDetails({
             );
           })}
         </div>
+      </div>
+
+      {/* Daily Meow-fact Section */}
+      <div id="daily-meow-fact" className="bg-white border-4 border-art-brown rounded-none p-5 shadow-[4px_4px_0px_0px_#3D2B1F] flex flex-col justify-between text-art-brown mt-2">
+        <div className="flex items-center justify-between border-b-2 border-art-brown pb-2.5 mb-3">
+          <span className="text-xs font-mono font-black text-art-brown uppercase tracking-wider flex items-center gap-1.5 leading-none">
+            💡 DAILY MEOW-FACT
+          </span>
+          <button
+            onClick={handleNextFact}
+            className="text-[9px] font-mono font-black uppercase text-white bg-art-orange hover:bg-[#ff9c34] border-2 border-art-brown rounded-none px-2.5 py-1.5 shadow-[2px_2px_0px_0px_#3D2B1F] active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_#3D2B1F] cursor-pointer"
+          >
+            NEXT SCRATCH FACT 🐾
+          </button>
+        </div>
+        <p className="text-xs font-bold leading-normal italic text-art-brown/95">
+          &ldquo;{DAILY_MEOW_FACTS[meowFactIndex]}&rdquo;
+        </p>
       </div>
 
       {/* Cat science fun fact text block */}

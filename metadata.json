@@ -1,0 +1,6 @@
+{
+  "name": "Cat Pun Weather",
+  "description": "A silly weather forecast application with cat puns and a dummy 'purr-chase' paywall.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

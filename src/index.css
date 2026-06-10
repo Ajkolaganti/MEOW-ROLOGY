@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-art-cream: #FFF8E7;
+  --color-art-brown: #3D2B1F;
+  --color-art-yellow: #FFD93D;
+  --color-art-orange: #FF8B13;
+  --color-art-coral: #FF6B6B;
+  --color-art-green: #E2F0CB;
+
+  /* Custom animations appropriate for felines */
+  --animate-pulse-soft: pulse-soft 3s ease-in-out infinite;
+  --animate-spin-slow: spin 20s linear infinite;
+  --animate-fadeIn: fadeIn 0.3s ease-out forwards;
+  --animate-scaleIn: scaleIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.85; transform: scale(0.96); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+}
+
+/* Custom neo-brutalist utilities */
+.neo-border {
+  border: 4px solid #3D2B1F;
+}
+.neo-border-sm {
+  border: 2px solid #3D2B1F;
+}
+.neo-border-lg {
+  border: 6px solid #3D2B1F;
+}
+.neo-border-xl {
+  border: 12px solid #3D2B1F;
+}
+
+.neo-shadow {
+  box-shadow: 6px 6px 0px 0px #3D2B1F;
+}
+.neo-shadow-lg {
+  box-shadow: 12px 12px 0px 0px #3D2B1F;
+}
+.neo-shadow-sm {
+  box-shadow: 4px 4px 0px 0px #3D2B1F;
+}
+.neo-shadow-inset {
+  box-shadow: inset 4px 4px 0px 0px rgba(61, 43, 31, 0.15);
+}
+
+

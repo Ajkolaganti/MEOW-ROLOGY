@@ -17,7 +17,7 @@ import { Search, MapPin, Sparkles, TrendingUp, HelpCircle } from 'lucide-react';
 export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCity, setActiveCity] = useState('Mew York');
-  const [isUnlocked, setIsUnlocked] = useState(false);
+  const [isUnlocked, setIsUnlocked] = useState(true);
   const [totalPurchases, setTotalPurchases] = useState(0);
   const [currentMeteorologist, setCurrentMeteorologist] = useState<Meteorologist>(METEOROLOGISTS[0]);
 
